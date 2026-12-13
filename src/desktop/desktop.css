@@ -1,0 +1,122 @@
+.nos-desktop {
+  position: relative;
+}
+.nos-desktop canvas {
+  cursor: grab;
+}
+.nos-desktop canvas:active {
+  cursor: grabbing;
+}
+/* The HTML layer covers the canvas but lets empty space fall through to OrbitControls. */
+.nos-desktop__css {
+  position: absolute !important;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nos-window {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(18, 24, 42, 0.86);
+  color: #e6ebff;
+  border: 1px solid rgba(140, 165, 255, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  cursor: default;
+  backface-visibility: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+  opacity: 0.82;
+}
+.nos-window.is-focused {
+  opacity: 1;
+  border-color: rgba(140, 165, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(140, 165, 255, 0.5), 0 24px 80px rgba(40, 70, 200, 0.45);
+}
+.nos-window.is-back > * {
+  visibility: hidden;
+}
+.nos-window.is-back {
+  pointer-events: none;
+}
+.nos-window__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 6px 0 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+.nos-window.is-dragging .nos-window__bar {
+  cursor: grabbing;
+}
+.nos-window__title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nos-window__close {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.nos-window__close:hover {
+  background: #e5484d;
+  color: #fff;
+}
+.nos-window__body {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Starter windows */
+.nos-welcome h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+.nos-welcome p {
+  margin: 0 0 8px;
+  opacity: 0.8;
+}
+.nos-welcome ul {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+.nos-welcome input,
+.nos-scratchpad {
+  font: inherit;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.nos-scratchpad {
+  width: 100%;
+  height: 100%;
+  resize: none;
+}
+.nos-clock {
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  font-variant-numeric: tabular-nums;
+}
