@@ -23,7 +23,7 @@ public/             static files copied as-is (favicon, etc.)
 src/
   main.ts           boots the engine and mounts features
   engine.ts         renderer, scene, camera, orbit controls, resize and render loop
-  placeholder.ts    starter scene (lights, grid, floating logo), to be replaced
+  desktop/          3D room + HTML window manager (createDesktop, windows.open)
   style.css         global styles
 vite.config.ts      Vite config (sets the GitHub Pages base path)
 ```
@@ -31,6 +31,27 @@ vite.config.ts      Vite config (sets the GitHub Pages base path)
 ### Adding a feature
 
 `createEngine()` returns a shared `Engine` with `scene`, `camera`, `renderer`, `controls` and `container`. Features should live in their own folder under `src/` (for example `src/desktop/`), export a `mount(engine)` function, and be called from `main.ts`. Use `engine.onFrame(cb)` for per-frame work and `engine.onResize(cb)` for extra renderers (such as `CSS3DRenderer`) rather than starting another animation loop. In dev builds the engine is exposed as `window.nos` for console debugging.
+
+## Desktop and windows
+
+`createDesktop(engine)` (in `src/desktop/`) builds the room and a `CSS3DRenderer` layer, and returns `{ windows, dispose }`. Open a window with real HTML inside:
+
+```ts
+const win = desktop.windows.open({
+  title: 'Notes',
+  width: 420, // CSS pixels
+  height: 300,
+  content: (body) => {
+    body.textContent = 'Hello';
+    return () => {/* optional cleanup, runs on close */};
+  },
+});
+win.focus();
+win.close();
+desktop.windows.on('change', (wm) => console.log(wm.list(), wm.focused));
+```
+
+`content` can also be a ready-made `HTMLElement`. Drag a title bar to move a window across its own plane; clicking a window focuses it and nudges it forward.
 
 ## Deployment
 

@@ -1,12 +1,14 @@
 import './style.css';
 import { createEngine } from './engine';
-import { mountPlaceholderScene } from './placeholder';
+import { createDesktop } from './desktop';
+import { openWelcomeWindows } from './desktop/welcome';
 
 const container = document.querySelector<HTMLDivElement>('#app');
 if (!container) throw new Error('#app container not found');
 
 const engine = createEngine(container);
-mountPlaceholderScene(engine);
+const desktop = createDesktop(engine);
+openWelcomeWindows(desktop);
 engine.start();
 
 const badge = document.createElement('div');
@@ -15,4 +17,4 @@ badge.textContent = `nOS v${__APP_VERSION__}`;
 document.body.appendChild(badge);
 
 // Handy for debugging in the browser console.
-if (import.meta.env.DEV) Object.assign(window, { nos: engine });
+if (import.meta.env.DEV) Object.assign(window, { nos: engine, desktop });
