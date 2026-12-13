@@ -7,7 +7,7 @@ export const clockApp: AppDefinition = {
   width: 280,
   height: 320,
   mount(container) {
-    container.classList.add('nos-app', 'nos-clock');
+    container.classList.add('nos-app', 'nos-clock-app');
     const canvas = document.createElement('canvas');
     canvas.width = 220;
     canvas.height = 220;

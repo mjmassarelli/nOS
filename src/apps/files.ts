@@ -9,6 +9,8 @@ interface FileNode {
   children?: FileNode[];
 }
 
+const items = (n: number) => `${n} ${n === 1 ? 'item' : 'items'}`;
+
 const fakeFs: FileNode = {
   name: 'Home',
   type: 'folder',
@@ -84,7 +86,7 @@ export const filesApp: AppDefinition = {
           return b;
         }),
       );
-      preview.textContent = `${dir.children?.length ?? 0} items`;
+      preview.textContent = items(dir.children?.length ?? 0);
       list.replaceChildren(
         ...(dir.children ?? []).map((node) => {
           const li = document.createElement('li');
@@ -92,7 +94,7 @@ export const filesApp: AppDefinition = {
           const icon = node.type === 'folder' ? '📁' : '📄';
           li.innerHTML = `<span class="icon">${icon}</span><span class="name"></span><span class="meta"></span>`;
           li.querySelector('.name')!.textContent = node.name;
-          li.querySelector('.meta')!.textContent = node.type === 'folder' ? `${node.children?.length ?? 0} items` : `${node.size} · ${node.modified}`;
+          li.querySelector('.meta')!.textContent = node.type === 'folder' ? items(node.children?.length ?? 0) : `${node.size} · ${node.modified}`;
           const open = () => {
             if (node.type === 'folder') {
               path = [...path, node];

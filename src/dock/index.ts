@@ -15,6 +15,7 @@ export interface DockWindowManager {
     width?: number;
     height?: number;
     content: (container: HTMLElement) => void | (() => void);
+    position?: { x: number; y: number; z: number };
   }): DockWindowHandle;
   focused?: DockWindowHandle | null;
   on(event: 'change', cb: () => void): void;
@@ -24,7 +25,12 @@ export interface DockWindowManager {
  * A floating dock along the bottom of the screen. Clicking an icon opens the app
  * in a 3D window, or focuses it if it is already open (one window per app).
  */
-export function createDock(root: HTMLElement, windows: DockWindowManager, apps: AppDefinition[]) {
+export interface DockOptions {
+  /** Where to put a newly opened app window. `index` counts apps already open. */
+  placeWindow?: (index: number) => { x: number; y: number; z: number } | undefined;
+}
+
+export function createDock(root: HTMLElement, windows: DockWindowManager, apps: AppDefinition[], options: DockOptions = {}) {
   const dock = document.createElement('nav');
   dock.className = 'nos-dock';
   dock.setAttribute('aria-label', 'Dock');
@@ -58,9 +64,15 @@ export function createDock(root: HTMLElement, windows: DockWindowManager, apps: 
       button.classList.add('bounce');
       const handle = windows.open({
         title: app.title,
+        position: options.placeWindow?.(running.size),
         width: app.width,
         height: app.height,
-        content: (container) => app.mount(container),
+        content: (body) => {
+          body.classList.add('nos-app-host');
+          const container = document.createElement('div');
+          body.append(container);
+          return app.mount(container);
+        },
       });
       running.set(app.id, handle);
       handle.onClose(() => {
